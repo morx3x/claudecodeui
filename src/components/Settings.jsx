@@ -684,19 +684,22 @@ function Settings({ isOpen, onClose, projects = [], initialTab = 'agents' }) {
 
   const handleClaudeLogin = () => {
     setLoginProvider('claude');
-    setSelectedProject(projects?.[0] || { name: 'default', fullPath: process.cwd() });
+    // Use a special project object for login - server will use HOME directory
+    setSelectedProject({ name: 'Login', fullPath: null, isLoginContext: true });
     setShowLoginModal(true);
   };
 
   const handleCursorLogin = () => {
     setLoginProvider('cursor');
-    setSelectedProject(projects?.[0] || { name: 'default', fullPath: process.cwd() });
+    // Use a special project object for login - server will use HOME directory
+    setSelectedProject({ name: 'Login', fullPath: null, isLoginContext: true });
     setShowLoginModal(true);
   };
 
   const handleCodexLogin = () => {
     setLoginProvider('codex');
-    setSelectedProject(projects?.[0] || { name: 'default', fullPath: process.cwd() });
+    // Use a special project object for login - server will use HOME directory
+    setSelectedProject({ name: 'Login', fullPath: null, isLoginContext: true });
     setShowLoginModal(true);
   };
 

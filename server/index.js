@@ -846,7 +846,8 @@ function handleShellConnection(ws) {
             console.log('📨 Shell message received:', data.type);
 
             if (data.type === 'init') {
-                const projectPath = data.projectPath || process.cwd();
+                // Use HOME directory as fallback for login commands or when no project path is provided
+                const projectPath = data.projectPath || process.env.HOME || process.cwd();
                 const sessionId = data.sessionId;
                 const hasSession = data.hasSession;
                 const provider = data.provider || 'claude';
